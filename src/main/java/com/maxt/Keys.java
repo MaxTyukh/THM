@@ -60,10 +60,13 @@ public final class Keys {
         1735705933
     };
 
-    static final int KEY_O1 = KEYS[0];
-    static final int KEY_ON = KEYS[1];
-    static final int KEY_OLOGN = KEYS[KEYS.length - 1];
-    static final int KEY_PUT = KEYS[0];
+    static final int O_1_SIZE = 1;
+    static final int O_N_SIZE = 8;
+    static final int O_LOGN_SIZE = KEYS.length;
+
+    static final int KEY_O_1 = KEYS[O_1_SIZE - 1];
+    static final int KEY_O_N = KEYS[O_N_SIZE - 1];
+    static final int KEY_O_LOGN = KEYS[O_LOGN_SIZE - 1];
 
     private Keys() {
     }

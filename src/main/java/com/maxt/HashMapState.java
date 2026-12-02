@@ -1,5 +1,13 @@
 package com.maxt;
 
+import static com.maxt.Keys.KEYS;
+import static com.maxt.Keys.O_1_SIZE;
+import static com.maxt.Keys.O_LOGN_SIZE;
+import static com.maxt.Keys.O_N_SIZE;
+
+import java.util.HashMap;
+import java.util.concurrent.TimeUnit;
+
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
 import org.openjdk.jmh.annotations.Measurement;
@@ -10,13 +18,10 @@ import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 
-import java.util.HashMap;
-import java.util.concurrent.TimeUnit;
-
 /**
  * Shared state for HashMap complexity benchmarks.
  * Validates the thesis from {@code README.md}.
- * Keys are hardcoded in {@link Keys} with step 64.
+ * Map keys and sizes are hardcoded in {@link Keys}.
  */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
@@ -26,11 +31,23 @@ import java.util.concurrent.TimeUnit;
 @Fork(1)
 public class HashMapState {
 
-    HashMap<Integer, String> map;
+    HashMap<Integer, String> mapO1;
+    HashMap<Integer, String> mapOn;
+    HashMap<Integer, String> mapOlogn;
 
     @Setup
     public void setUp() {
-        map = new HashMap<>();
-        System.out.println("map has been instantiated");
+        mapO1 = initMap(O_1_SIZE);
+        mapOn = initMap(O_N_SIZE);
+        mapOlogn = initMap(O_LOGN_SIZE);
+        System.out.println("maps have been instantiated");
+    }
+
+    public HashMap<Integer, String> initMap(int size) {
+        HashMap<Integer, String> map = new HashMap<>();
+        for (int i = 0; i < size; i++) {
+            map.put(KEYS[i], "value-" + KEYS[i]);
+        }
+        return map;
     }
 }
