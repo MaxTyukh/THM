@@ -12,7 +12,7 @@ public class HashMapBench {
 
     public static void main(String[] args) throws RunnerException {
         Options opt = new OptionsBuilder()
-                .include(Benches.class.getSimpleName())
+                .include(Benchmarks.class.getSimpleName())
                 .forks(1)
                 .build();
         new Runner(opt).run();
